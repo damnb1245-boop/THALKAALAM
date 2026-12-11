@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirmalagiri College Kalolsavam 2026</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#100b20;
+ color:white;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(135deg,#28104e,#100b20);
+ border-bottom:2px solid #d6a83e;
+}
+header h1{
+ color:#f4ca65;
+ font-size:clamp(22px,4vw,34px);
+ margin:8px;
+}
+header p{color:#d5c8e8;margin:8px}
+.live{color:#ff5555;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:20px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin:20px 0;
+}
+.card{
+ background:#211638;
+ padding:18px 8px;
+ text-align:center;
+ border-radius:12px;
+ border:1px solid #493263;
+}
+.card h2{color:#f4ca65;margin:5px}
+.card p{font-size:12px;color:#c7b8d8}
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin:25px 0;
+}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:8px;
+ padding:12px;
+ font-weight:bold;
+}
+.tab{
+ background:#302047;
+ color:white;
+}
+.tab.active{
+ background:#d6a83e;
+ color:#160d25;
+}
+h2.section{color:#f4ca65}
+.table-wrap{overflow-x:auto}
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:#211638;
+ border-radius:10px;
+ overflow:hidden;
+ min-width:550px;
+}
+th,td{
+ padding:14px 12px;
+ text-align:left;
+ border-bottom:1px solid #40304f;
+}
+th{background:#38214e;color:#f4ca65}
+tr:hover{background:#302047}
+.rank{font-size:20px}
+.points{color:#f4ca65;font-weight:bold}
+.admin{
+ margin-top:35px;
+ padding:22px;
+ background:#211638;
+ border:1px solid #493263;
+ border-radius:12px;
+}
+input,select{
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ border-radius:7px;
+ border:1px solid #624d78;
+ background:#140d21;
+ color:white;
+}
+label{color:#d9c9eb;font-size:13px}
+.primary{
+ background:#d6a83e;
+ color:#160d25;
+}
+.danger{background:#8e303d;color:white;padding:7px 10px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#a99ab9}
+@media(max-width:600px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .container{padding:12px}
+ header{padding:25px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div style="font-size:42px">🏆</div>
+ <h1>NIRMALAGIRI COLLEGE OF ADVANCED STUDIES</h1>
+ <h2 style="color:white">COLLEGE KALOLSAVAM 2026</h2>
+ <p>OFFICIAL LIVE SCOREBOARD</p>
+ <p class="live">🔴 LIVE &nbsp; | &nbsp; Auto-updating scoreboard</p>
+</header>
+
+<div class="container">
+
+<h2 class="section">🏆 Championship Overview</h2>
+
+<div class="cards">
+ <div class="card">
+  <h2 id="totalEvents">0</h2>
+  <p>RESULTS ENTERED</p>
+ </div>
+ <div class="card">
+  <h2 id="totalParticipants">0</h2>
+  <p>PARTICIPANTS</p>
+ </div>
+ <div class="card">
+  <h2 id="totalPoints">0</h2>
+  <p>TOTAL POINTS</p>
+ </div>
+ <div class="card">
+  <h2>4</h2>
+  <p>COMPETITION GROUPS</p>
+ </div>
+</div>
+
+<div class="tabs">
+ <button class="tab active" onclick="showGroup(1,this)">GROUP 1</button>
+ <button class="tab" onclick="showGroup(2,this)">GROUP 2</button>
+ <button class="tab" onclick="showGroup(3,this)">GROUP 3</button>
+ <button class="tab" onclick="showGroup(4,this)">GROUP 4</button>
+</div>
+
+<h2 class="section" id="groupTitle">AURORA LEADERBOARD</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+ <th>Rank</th>
+ <th>Participant</th>
+ <th>Competition</th>
+ <th>Prize</th>
+ <th>Points</th>
+</tr>
+</thead>
+<tbody id="leaderboard"></tbody>
+</table>
+</div>
+
+<h2 class="section" style="margin-top:35px">
+ 🏆 Overall Championship Leaderboard
+</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+ <th>Rank</th>
+ <th>Participant</th>
+ <th>Group</th>
+ <th>Total Points</th>
+</tr>
+</thead>
+<tbody id="overall"></tbody>
+</table>
+</div>
+
+<div class="admin">
+ <h2 class="section">⚙️ Admin Dashboard</h2>
+ <p style="color:#c7b8d8">
+ Demo administration panel. Add competition results below.
+ </p>
+
+ <form id="resultForm">
+
+  <label>Competition Group</label>
+  <select id="group" required>
+   <option value="1">AURORA</option>
+   <option value="2">EON</option>
+   <option value="3">TARANG</option>
+   <option value="4">IMPERIA</option>
+  </select>
+
+  <label>Participant Name</label>
+  <input id="participant" placeholder="Enter participant name" required>
+
+  <label>Competition Item</label>
+  <input id="event" placeholder="Enter competition name" required>
+
+  <label>Prize Position</label>
+  <select id="position" required>
+   <option value="1">First Prize</option>
+   <option value="2">Second Prize</option>
+   <option value="3">Third Prize</option>
+  </select>
+
+  <button class="primary" type="submit" style="width:100%">
+   + ADD RESULT
+  </button>
+ </form>
+
+ <h3 style="color:#f4ca65;margin-top:30px">Manage Results</h3>
+ <div id="manageResults"></div>
+
+</div>
+</div>
+
+<footer>
+ Nirmalagiri College of Advanced Studies<br>
+ College Kalolsavam 2026
+</footer>
+
+<script>
+let results = JSON.parse(
+ localStorage.getItem("kalolsavamResults") || "[]"
+);
+
+let currentGroup = 1;
+
+const points = {
+ 1:5,
+ 2:3,
+ 3:1
+};
+
+function save(){
+ localStorage.setItem(
+  "kalolsavamResults",
+  JSON.stringify(results)
+ );
+ render();
+}
+
+function showGroup(group,button){
+ currentGroup=group;
+
+ document.querySelectorAll(".tab").forEach(
+  b=>b.classList.remove("active")
+ );
+
+ button.classList.add("active");
+
+ document.getElementById("groupTitle").innerText=
+  "GROUP "+group+" LEADERBOARD";
+
+ render();
+}
+
+function rankResults(list){
+ return list.sort((a,b)=>b.score-a.score);
+}
+
+function render(){
+
+ const groupResults=rankResults(
+  results.filter(r=>r.group===currentGroup)
+ );
+
+ const board=document.getElementById("leaderboard");
+
+ board.innerHTML="";
+
+ if(groupResults.length===0){
+  board.innerHTML=
+   '<tr><td colspan="5" style="text-align:center;padding:30px">No results published yet.</td></tr>';
+ }
+
+ groupResults.forEach((r,i)=>{
+  const medal=["🥇","🥈","🥉"][i] || (i+1);
+
+  board.innerHTML+=`
+   <tr>
+    <td class="rank">${medal}</td>
+    <td>${escapeHTML(r.name)}</td>
+    <td>${escapeHTML(r.event)}</td>
+    <td>${["First","Second","Third"][r.position-1]}</td>
+    <td class="points">${r.score}</td>
+   </tr>
+  `;
+ });
+
+ // Overall participant leaderboard
+ const totals={};
+
+ results.forEach(r=>{
+  if(!totals[r.name]){
+   totals[r.name]={score:0,group:r.group};
+  }
+  totals[r.name].score+=r.score;
+ });
+
+ const overall=Object.entries(totals)
+  .map(([name,data])=>({name,...data}))
+  .sort((a,b)=>b.score-a.score);
+
+ document.getElementById("overall").innerHTML=
+  overall.length
+  ? overall.map((r,i)=>`
+   <tr>
+    <td>${["🥇","🥈","🥉"][i] || i+1}</td>
+    <td>${escapeHTML(r.name)}</td>
+    <td>Group ${r.group}</td>
+    <td class="points">${r.score}</td>
+   </tr>
+  `).join("")
+  : '<tr><td colspan="4" style="text-align:center">No results yet.</td></tr>';
+
+ document.getElementById("totalEvents").innerText=results.length;
+
+ document.getElementById("totalParticipants").innerText=
+  new Set(results.map(r=>r.name)).size;
+
+ document.getElementById("totalPoints").innerText=
+  results.reduce((sum,r)=>sum+r.score,0);
+
+ // Admin result management
+ document.getElementById("manageResults").innerHTML=
+  results.map((r,i)=>`
+   <div style="padding:12px;border-bottom:1px solid #493263">
+    <b>${escapeHTML(r.name)}</b> -
+    Group ${r.group} -
+    ${escapeHTML(r.event)} -
+    ${r.score} points
+    <button class="danger" onclick="deleteResult(${i})">
+     Delete
+    </button>
+   </div>
+  `).join("") || "No results entered.";
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+document.getElementById("resultForm").addEventListener(
+ "submit",function(e){
+
+  e.preventDefault();
+
+  const position=Number(
+   document.getElementById("position").value
+  );
+
+  results.push({
+   group:Number(document.getElementById("group").value),
+   name:document.getElementById("participant").value.trim(),
+   event:document.getElementById("event").value.trim(),
+   position:position,
+   score:points[position]
+  });
+
+  save();
+
+  this.reset();
+
+  alert("Result added successfully!");
+ });
+
+function deleteResult(index){
+ if(confirm("Delete this result?")){
+  results.splice(index,1);
+  save();
+ }
+}
+
+window.addEventListener("storage",function(e){
+ if(e.key==="kalolsavamResults"){
+  results=JSON.parse(e.newValue || "[]");
+  render();
+ }
+});
+
+render();
+</script>
+
+</body>
+</html>
+
